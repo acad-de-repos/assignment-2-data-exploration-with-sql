@@ -65,8 +65,8 @@ class TestSQLEDA(unittest.TestCase):
         self.assertIsInstance(df, pd.DataFrame)
         self.assertFalse(df['salary'].isnull().any())
         # Check if the imputed salary for Eve is correct
-        it_avg_salary = (80000 + 72000 + 90000) / 3
-        self.assertAlmostEqual(df.loc[df['name'] == 'Eve', 'salary'].iloc[0], it_avg_salary, places=0)
+        it_avg_salary = int((80000 + 72000 + 90000) / 3)  # Convert to int
+        self.assertEqual(df.loc[df['name'] == 'Eve', 'salary'].iloc[0], it_avg_salary)
 
     def test_task_3_is_senior_feature(self):
         """Test that task 3 correctly creates the is_senior feature"""
